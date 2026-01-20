@@ -58,7 +58,6 @@ playwright-related-products/
 - **Locator / Script:** `productPage.prices.first()`  
 - **Priority:** High  
 
-> **Notes:**  
 > - TC_07, TC_08, and TC_09 are combined in a single test for efficiency, but each element (image, name, price) is validated individually.  
 > - Locators are designed to handle **dynamic content and lazy loading** on eBay product pages.  
 > - Scroll and timeout handling ensures that elements are visible before assertions are executed.  
@@ -66,30 +65,31 @@ playwright-related-products/
 
 ---
 
-
 ## How to Set Up & Run Tests
 
 ### 1. Install Dependencies
 npm install
 npx playwright install
 
-
 ### 2. Run all tests
 npx playwright test
-
 
 ### 3. Run tests in a specific browser
 npx playwright test --project=chromium
 
-
 ### 4.View HTML report
 npx playwright show-report
 
-> **Notes:** 
-> - Locators are designed to handle dynamic content on eBay pages.
-> - Tests are executed across Chromium, Firefox, and WebKit to ensure consistency.
-> - Scroll and timeout handling ensures reliable execution.
+---
 
 ## Screenshots / Example Test Results
-image.png
-image.png
+<img width="1918" height="963" alt="image" src="https://github.com/user-attachments/assets/a998e379-8fa3-4562-84f4-037eb9dd3807" />
+<img width="1918" height="962" alt="image" src="https://github.com/user-attachments/assets/97f0ba23-9a9e-4133-ac1f-9ea4b2a8e666" />
+
+---
+
+> **Notes:** 
+> - Some elements require scrolling due to lazy loading on eBay pages.
+> - Use --headed to run tests in visible mode for debugging.
+> - Timeouts are set to handle network latency and slow element rendering.
+> - Only TC_01, TC_03, TC_04, TC_05, TC_07/08/09 are automated. Other TCs (like mobile view, SLA checks, API failures, negative scenarios) are planned for future automation.
